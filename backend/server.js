@@ -11,6 +11,7 @@ app.use(express.urlencoded({ extended: true }));
 const db = mysql.createConnection({
     host: "localhost",
     user: "root",
+    password: "",
     database: "gocab_db"
 });
 
@@ -24,6 +25,10 @@ db.connect((err) => {
 
 app.get("/", (req, res) => {
     res.send("GoCab Backend is Running");
+});
+
+app.get("/bookings", (req, res) => {
+    res.send("Booking API is working. Use POST request to create a booking.");
 });
 
 app.post("/bookings", (req, res) => {
@@ -84,6 +89,8 @@ app.post("/bookings", (req, res) => {
     });
 });
 
-app.listen(3000, () => {
-    console.log("Server running on http://localhost:3000");
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
 });
