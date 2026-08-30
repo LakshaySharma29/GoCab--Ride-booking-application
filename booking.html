@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Book your GoCab ride – fast, safe, and transparent pricing." />
+  <title>Book a Ride – GoCab</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚖</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+   
+    body { background: linear-gradient(160deg, #0d0d1a 0%, #1a1a3e 40%, #0f3460 100%); min-height: 100vh; }
+    .form-control { color: #1a1a2e; }
+    select.form-control option { background: #fff; color: #1a1a2e; }
+    .fare-estimator { display: none; }
+    .fare-estimator.visible { display: flex; }
+  </style>
+</head>
+<body>
+
+
+<div id="page-loader">
+  <div class="loader-logo">Go<span>Cab</span></div>
+  <div class="loader-bar"><div class="loader-bar-inner"></div></div>
+</div>
+
+
+<nav class="navbar scrolled" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon">🚖</div>
+    Go<span>Cab</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="booking.html" class="active">Book a Ride</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="booking.html" class="nav-cta">Book Now →</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+
+<div class="mobile-nav" id="mobile-nav">
+  <a href="index.html">🏠 Home</a>
+  <a href="services.html">🚗 Services</a>
+  <a href="booking.html" class="active">📍 Book a Ride</a>
+  <a href="contact.html">💬 Contact</a>
+  <a href="booking.html" class="nav-cta">Book Now →</a>
+</div>
+<div class="nav-overlay" id="nav-overlay"></div>
+
+
+<div class="booking-page">
+  <div class="booking-container">
+
+    
+    <div class="booking-left">
+
+      
+      <div class="booking-promo reveal">
+        <div class="promo-badge">🎉 FIRST RIDE OFFER</div>
+        <div class="promo-title">Get 50% Off Your First Ride!</div>
+        <div class="promo-sub">New users only. Apply the code at checkout to unlock your discount.</div>
+        <div class="promo-code">
+          <div class="promo-code-text">GOCAB50</div>
+          <div class="promo-code-copy" id="copy-btn">Copy</div>
+        </div>
+      </div>
+
+      
+      <div class="booking-features reveal delay-2">
+        <div class="booking-feature-item">
+          <div class="bfi-icon">🔒</div>
+          <div class="bfi-text">
+            <strong>Verified Drivers Only</strong>
+            <span>All drivers are background-checked</span>
+          </div>
+        </div>
+        <div class="booking-feature-item">
+          <div class="bfi-icon">📍</div>
+          <div class="bfi-text">
+            <strong>Live GPS Tracking</strong>
+            <span>Share your trip in real-time</span>
+          </div>
+        </div>
+        <div class="booking-feature-item">
+          <div class="bfi-icon">💳</div>
+          <div class="bfi-text">
+            <strong>Secure Payments</strong>
+            <span>Cash, UPI, Card — your choice</span>
+          </div>
+        </div>
+        <div class="booking-feature-item">
+          <div class="bfi-icon">🆘</div>
+          <div class="bfi-text">
+            <strong>24/7 Support</strong>
+            <span>We're always here to help</span>
+          </div>
+        </div>
+        <div class="booking-feature-item">
+          <div class="bfi-icon">⏱️</div>
+          <div class="bfi-text">
+            <strong>On-Time Guarantee</strong>
+            <span>Pickup within stated ETA or credits</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    
+    <div class="booking-form-wrapper reveal">
+
+      <div class="booking-form-header">
+        <div class="booking-form-title">Book Your Ride 🚗</div>
+        <div class="booking-form-subtitle">Fill in your details to confirm your booking instantly</div>
+        <div class="booking-steps-indicator">
+          <div class="step-dot active"></div>
+          <div class="step-dot"></div>
+          <div class="step-dot"></div>
+        </div>
+      </div>
+
+      
+      <div class="booking-form-body">
+        <form id="booking-form" novalidate autocomplete="off">
+
+          
+          <div class="form-group">
+            <label class="form-label" for="pickup">📍 Pickup Location</label>
+            <div class="form-input-wrapper">
+              <span class="form-input-icon">🏠</span>
+              <input
+                type="text"
+                id="pickup"
+                name="pickup"
+                class="form-control"
+                placeholder="e.g. MG Road, Bangalore"
+                autocomplete="off"
+              />
+            </div>
+            <div class="error-message" id="pickup-error">
+              <span>⚠️</span> <span class="err-text"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="drop">🎯 Drop Location</label>
+            <div class="form-input-wrapper">
+              <span class="form-input-icon">📌</span>
+              <input
+                type="text"
+                id="drop"
+                name="drop"
+                class="form-control"
+                placeholder="e.g. Indiranagar, Bangalore"
+                autocomplete="off"
+              />
+            </div>
+            <div class="error-message" id="drop-error">
+              <span>⚠️</span> <span class="err-text"></span>
+            </div>
+          </div>
+
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="rideDate">📅 Date</label>
+              <div class="form-input-wrapper">
+                <span class="form-input-icon" style="font-size:0.85rem;">📆</span>
+                <input
+                  type="date"
+                  id="rideDate"
+                  name="rideDate"
+                  class="form-control"
+                />
+              </div>
+              <div class="error-message" id="rideDate-error">
+                <span>⚠️</span> <span class="err-text"></span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rideTime">⏰ Time</label>
+              <div class="form-input-wrapper">
+                <span class="form-input-icon" style="font-size:0.85rem;">🕐</span>
+                <input
+                  type="time"
+                  id="rideTime"
+                  name="rideTime"
+                  class="form-control"
+                />
+              </div>
+              <div class="error-message" id="rideTime-error">
+                <span>⚠️</span> <span class="err-text"></span>
+              </div>
+            </div>
+          </div>
+
+         
+          <div class="form-group">
+            <label class="form-label">🚗 Select Ride Type</label>
+            <div class="ride-type-grid">
+              <div class="ride-type-option">
+                <input type="radio" id="rt-economy" name="rideType" value="economy" />
+                <label class="ride-type-label" for="rt-economy">
+                  <span class="ride-type-emoji">🚕</span>
+                  <span class="ride-type-name">Economy</span>
+                </label>
+              </div>
+              <div class="ride-type-option">
+                <input type="radio" id="rt-premium" name="rideType" value="premium" />
+                <label class="ride-type-label" for="rt-premium">
+                  <span class="ride-type-emoji">🚙</span>
+                  <span class="ride-type-name">Premium</span>
+                </label>
+              </div>
+              <div class="ride-type-option">
+                <input type="radio" id="rt-suv" name="rideType" value="suv" />
+                <label class="ride-type-label" for="rt-suv">
+                  <span class="ride-type-emoji">🚐</span>
+                  <span class="ride-type-name">SUV</span>
+                </label>
+              </div>
+              <div class="ride-type-option">
+                <input type="radio" id="rt-auto" name="rideType" value="auto" />
+                <label class="ride-type-label" for="rt-auto">
+                  <span class="ride-type-emoji">🛺</span>
+                  <span class="ride-type-name">Auto</span>
+                </label>
+              </div>
+            </div>
+            <div class="error-message" id="rideType-error" style="margin-top:6px;">
+              <span>⚠️</span> Please select a ride type.
+            </div>
+          </div>
+
+          <div class="fare-estimator" id="fare-estimator">
+            <div>
+              <div class="fare-est-label">Estimated Fare</div>
+              <div class="fare-est-value">₹--</div>
+              <div class="fare-est-note">*Final fare may vary with traffic</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="fare-est-label">ETA</div>
+              <div class="fare-est-eta" style="font-size:1.1rem;font-weight:700;color:rgba(255,255,255,0.85);">--</div>
+              <div class="fare-est-note">minutes</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="passengerName">👤 Passenger Name</label>
+            <div class="form-input-wrapper">
+              <span class="form-input-icon">👤</span>
+              <input
+                type="text"
+                id="passengerName"
+                name="passengerName"
+                class="form-control"
+                placeholder="Your full name"
+              />
+            </div>
+            <div class="error-message" id="passengerName-error">
+              <span>⚠️</span> <span class="err-text">Name is required.</span>
+            </div>
+          </div>
+
+          
+          <div class="form-group">
+            <label class="form-label" for="phone">📞 Mobile Number</label>
+            <div class="form-input-wrapper">
+              <span class="form-input-icon">📱</span>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                class="form-control"
+                placeholder="+91 98765 43210"
+                maxlength="15"
+              />
+            </div>
+            <div class="error-message" id="phone-error">
+              <span>⚠️</span> <span class="err-text">Valid phone number is required.</span>
+            </div>
+          </div>
+
+          
+          <div class="form-group">
+            <label class="form-label" for="notes">📝 Special Requests <span style="color:var(--text-light);font-weight:400;text-transform:none;">(Optional)</span></label>
+            <div class="form-input-wrapper">
+              <textarea
+                id="notes"
+                name="notes"
+                class="form-control"
+                placeholder="E.g. Need child seat, female driver preferred, extra luggage space..."
+                rows="3"
+                style="padding-left:16px;resize:vertical;"
+              ></textarea>
+            </div>
+          </div>
+
+          
+          <div style="display:flex;align-items:flex-start;gap:0.75rem;margin-bottom:0.5rem;">
+            <input type="checkbox" id="terms" style="margin-top:3px;width:16px;height:16px;cursor:pointer;accent-color:var(--primary);" />
+            <label for="terms" style="font-size:0.82rem;color:var(--text-light);cursor:pointer;line-height:1.5;">
+              I agree to GoCab's <a href="#" style="color:var(--primary-dark);">Terms of Service</a> and <a href="#" style="color:var(--primary-dark);">Privacy Policy</a>. I confirm all provided details are accurate.
+            </label>
+          </div>
+          <div class="error-message" id="terms-error" style="margin-bottom:0.5rem;">
+            <span>⚠️</span> You must agree to the terms to proceed.
+          </div>
+
+          
+          <button type="submit" class="booking-submit-btn" id="submit-btn">
+            <span class="btn-text">🚀 Confirm Booking</span>
+            <span class="btn-spinner"></span>
+          </button>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="success-overlay" id="success-overlay">
+  <div class="success-modal">
+    <div class="success-icon">✅</div>
+    <h2 class="success-title">Ride Booked!</h2>
+    <p class="success-sub">
+      Your GoCab ride has been confirmed! A verified driver will be assigned shortly. You'll receive a confirmation on your mobile.
+    </p>
+    <div class="success-booking-id">
+      <div class="id-label">Booking Reference ID</div>
+      <div class="id-value" id="booking-id-display">GC---------</div>
+    </div>
+    <div style="display:flex;gap:0.75rem;margin-bottom:1rem;">
+      <div style="flex:1;background:#f0fdf4;border:1px solid rgba(34,197,94,0.2);border-radius:8px;padding:12px;text-align:center;">
+        <div style="font-size:0.75rem;color:#6b7280;text-transform:uppercase;letter-spacing:0.5px;">ETA</div>
+        <div style="font-weight:700;color:#16a34a;font-size:1rem;margin-top:3px;">~8 mins</div>
+      </div>
+      <div style="flex:1;background:#eff6ff;border:1px solid rgba(59,130,246,0.2);border-radius:8px;padding:12px;text-align:center;">
+        <div style="font-size:0.75rem;color:#6b7280;text-transform:uppercase;letter-spacing:0.5px;">Driver</div>
+        <div style="font-weight:700;color:#1d4ed8;font-size:1rem;margin-top:3px;">Assigning…</div>
+      </div>
+      <div style="flex:1;background:#fef9ec;border:1px solid rgba(245,166,35,0.2);border-radius:8px;padding:12px;text-align:center;">
+        <div style="font-size:0.75rem;color:#6b7280;text-transform:uppercase;letter-spacing:0.5px;">Status</div>
+        <div style="font-weight:700;color:#d97706;font-size:1rem;margin-top:3px;">Confirmed</div>
+      </div>
+    </div>
+    <button class="success-close-btn" id="success-close">Done — Book Another Ride</button>
+  </div>
+</div>
+
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">Go<span>Cab</span></div>
+      <p>Your trusted ride partner across 50+ cities. Safe, fast, and always reliable.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About GoCab</a>
+      <a href="#">Careers</a>
+      <a href="#">Blog</a>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="services.html">All Services</a>
+      <a href="#">Corporate</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="contact.html">Contact Us</a>
+      <a href="#">Help Center</a>
+      <a href="#">Safety Info</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 GoCab Technologies Pvt. Ltd. All rights reserved.</p>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" aria-label="Back to top">↑</button>
+
+<script src="js/script.js"></script>
+<script>
+  
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('booking-form');
+    if (!form) return;
+
+    
+    const dateInput = document.getElementById('rideDate');
+    if (dateInput) {
+      const today = new Date().toISOString().split('T')[0];
+      dateInput.min = today;
+    }
+
+    const origSubmit = form.onsubmit;
+
+    const extValidate = () => {
+      let ok = true;
+
+    
+      const nameEl  = document.getElementById('passengerName');
+      const nameErr = document.getElementById('passengerName-error');
+      if (nameEl && nameErr) {
+        if (!nameEl.value.trim() || nameEl.value.trim().length < 2) {
+          nameEl.classList.add('error'); nameEl.classList.remove('success');
+          nameErr.classList.add('visible'); ok = false;
+        } else {
+          nameEl.classList.remove('error'); nameEl.classList.add('success');
+          nameErr.classList.remove('visible');
+        }
+      }
+
+      
+      const phoneEl  = document.getElementById('phone');
+      const phoneErr = document.getElementById('phone-error');
+      const phoneRx  = /^[+]?[\d\s\-()]{7,15}$/;
+      if (phoneEl && phoneErr) {
+        if (!phoneEl.value.trim() || !phoneRx.test(phoneEl.value)) {
+          phoneEl.classList.add('error'); phoneEl.classList.remove('success');
+          phoneErr.classList.add('visible'); ok = false;
+        } else {
+          phoneEl.classList.remove('error'); phoneEl.classList.add('success');
+          phoneErr.classList.remove('visible');
+        }
+      }
+
+      const termsEl  = document.getElementById('terms');
+      const termsErr = document.getElementById('terms-error');
+      if (termsEl && termsErr) {
+        if (!termsEl.checked) {
+          termsErr.classList.add('visible'); ok = false;
+        } else {
+          termsErr.classList.remove('visible');
+        }
+      }
+
+      return ok;
+    };
+
+    form.addEventListener('submit', extValidate, true);
+
+    // Real-time for extra fields
+    const nameEl = document.getElementById('passengerName');
+    if (nameEl) {
+      nameEl.addEventListener('blur', () => {
+        const err = document.getElementById('passengerName-error');
+        if (!nameEl.value.trim() || nameEl.value.trim().length < 2) {
+          nameEl.classList.add('error'); if(err) err.classList.add('visible');
+        } else {
+          nameEl.classList.remove('error'); nameEl.classList.add('success'); if(err) err.classList.remove('visible');
+        }
+      });
+    }
+
+    const phoneEl = document.getElementById('phone');
+    const phoneRx = /^[+]?[\d\s\-()]{7,15}$/;
+    if (phoneEl) {
+      phoneEl.addEventListener('blur', () => {
+        const err = document.getElementById('phone-error');
+        if (!phoneEl.value.trim() || !phoneRx.test(phoneEl.value)) {
+          phoneEl.classList.add('error'); if(err) err.classList.add('visible');
+        } else {
+          phoneEl.classList.remove('error'); phoneEl.classList.add('success'); if(err) err.classList.remove('visible');
+        }
+      });
+    }
+
+    
+    document.querySelectorAll('.form-control').forEach(input => {
+      input.addEventListener('focus', () => {
+        const icon = input.closest('.form-input-wrapper')?.querySelector('.form-input-icon');
+        if (icon) icon.style.color = 'var(--primary)';
+      });
+      input.addEventListener('blur', () => {
+        const icon = input.closest('.form-input-wrapper')?.querySelector('.form-input-icon');
+        if (icon && !input.classList.contains('error')) icon.style.color = 'var(--text-light)';
+      });
+    });
+  });
+</script>
+</body>
+</html>
